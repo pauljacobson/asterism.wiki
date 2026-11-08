@@ -1,10 +1,63 @@
 Asterism is a fork of [FediPress](https://github.com/alquimidia/fedipress) 1.0.2 by
 Lívia Gouvêa. This document records everything that differs from it, why, and what was
 measured along the way — the detail that would otherwise bury the
-[README](README.md).
+[README](https://github.com/pauljacobson/asterism#asterism).
 
-Line references are to Friends 4.2.1, ActivityPub 9.2.1 and FediPress 1.0.2, the versions
-this was built and tested against.
+## Asterism 1.2.0
+
+Released 8 November 2026. [Release notes and ZIP](https://github.com/pauljacobson/asterism/releases/tag/v1.2.0)
+
+### Orbit redesign
+
+The feed and individual posts now use the Orbit palette and typography from Asterism
+Reader. The feed stays in a single chronological column, with a visible search bar,
+wrapping filters, and a desktop sidebar that uses the configured Friends widgets. On
+phones, the Menu control opens that same sidebar, moves keyboard focus inside, and
+returns focus to the control when dismissed. Light and dark mode follow the system
+preference. [Design changes](https://github.com/pauljacobson/asterism/pull/11)
+
+**Read more** opens the existing local Friends permalink with a focused layout, native
+comments, and a link back to the feed. The inline search bar is hidden on the reading
+page, and Friends’ keyboard search shortcut is still available. The contrast check now
+reads the Orbit colors directly from the stylesheet source. [Design changes](https://github.com/pauljacobson/asterism/pull/11)
+
+### Friends 4.4 compatibility
+
+The post headers use Friends 4.4’s author display hook, with the earlier custom emoji
+renderer as a fallback for older Friends versions. Friends 4.4 wraps the body of a
+post marked with a content warning in a disclosure. Asterism’s compact status teaser
+sits outside that disclosure, so it now shows the warning label in place of the post
+text. The drift baseline covers nine Friends 4.4.0 templates, including the inherited
+post body.
+[Compatibility changes](https://github.com/pauljacobson/asterism/pull/10)
+
+The theme styles Friends’ native link previews and honors its request to hide the inline
+search on narrow message views. [Design changes](https://github.com/pauljacobson/asterism/pull/11)
+
+### Post menus
+
+The footer actions can wrap, leaving the Menu button near the left edge. Friends
+aligned the panel to the button’s right edge, which put 145px of a 250px panel
+offscreen in the 350px reproduction. Asterism now tries the other edge when needed
+and keeps the panel within the viewport. It recalculates the position if the window
+resizes while the menu is open. Dropdowns use Orbit surfaces, borders, text, and
+focus colors in both schemes. [Menu fix](https://github.com/pauljacobson/asterism/pull/13)
+
+### Verification and build
+
+The menu fix was verified in Chromium from 320px to 1200px in both color schemes,
+including keyboard focus, Escape, and resizing an open menu. The shipped ZIP contains
+the same files as the test package installed in a disposable WordPress site running
+Friends 4.4.0 and ActivityPub 9.4.3. An earlier compatibility check also exercised the
+redesigned feed and local post view on Friends 4.2.1 without ActivityPub.
+
+The build dependency update to `source-map-js` 1.2.2 cleared the reported npm audit finding.
+[Build fix](https://github.com/pauljacobson/asterism/pull/9)
+
+## Earlier changes against FediPress
+
+The remaining sections preserve the original comparison and measurements. Their line
+references are to Friends 4.2.1, ActivityPub 9.2.1, and FediPress 1.0.2.
 
 ---
 
@@ -309,7 +362,7 @@ This falsified the original diagnosis. The `iframe`/`table`/`overflow-x` rules i
 section 2 of `_mobile.scss` address problems this feed does not have; they are retained
 by decision as insurance, and are labelled as precautionary in the source.
 
-## Status
+## Status at the August 2026 review
 
 Installed and rendering on the local Studio site. `/friends/` returns 200 with 20
 articles, the theme stylesheet loads, and the header renders with 15 chips. Every PHP
